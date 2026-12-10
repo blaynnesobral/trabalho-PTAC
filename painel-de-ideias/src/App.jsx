@@ -1,7 +1,9 @@
 
+
 import { useEffect, useState } from "react";
 import "./App.css";
 
+// Lista dos livros da biblioteca
 const livros = [
   {
     id: 1,
@@ -48,16 +50,15 @@ const livros = [
     available: true,
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7cZ6cUCqVaSXehHABCmVdPKOzoYgGRbdo_LCcAWsFNQ&s=10"
   },
-  
-    {
-  id: 3,
-  title: "Duas Rainhas Bruxas",
-  author: "J.R.R. Tolkien",
-  genre: "Fantasia",
-  pages: 424,
-  available: true,
-  image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYuqBY-PY7mftFrqNnkrsIdj3xxd-QB5iTIFbPCzgLfw&s"
-},
+  {
+    id: 6,
+    title: "Duas Rainhas Bruxas",
+    author: "J.R.R. Tolkien",
+    genre: "Fantasia",
+    pages: 424,
+    available: true,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYuqBY-PY7mftFrqNnkrsIdj3xxd-QB5iTIFbPCzgLfw&s"
+  },
   {
     id: 7,
     title: "Harry Potter e a Pedra Filosofal",
@@ -95,8 +96,10 @@ const livros = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9xcbqc5hu_BbSrtOfhaZQdOkhdzDTbW02C_fE75LqnQ&s"
   }
 ];
+
 const generos = ["Todos", "Fantasia"];
 
+// Guarda as atividades feitas no site
 const eventBus = {
   listeners: [],
 
@@ -110,21 +113,25 @@ const eventBus = {
     };
   },
 
-  emit(message) {
-    this.listeners.forEach((callback) => callback(message));
+  emit(mensagem) {
+    this.listeners.forEach((callback) => callback(mensagem));
   }
 };
 
+// Cabeçalho do site
 function Header({ total, tema, mudarTema }) {
   return (
     <header className="header">
       <div>
         <h1>♡ Cantinho dos Livros</h1>
-        <p className="subtitulo">Um mundo cheio de magia e fantasia</p>
+        <p className="subtitulo">
+          Um mundo cheio de magia e fantasia
+        </p>
       </div>
 
       <div className="header-direita">
         <span>Empréstimos ({total})</span>
+
         <button onClick={mudarTema}>
           {tema === "claro" ? "🌙" : "☀️"}
         </button>
@@ -133,6 +140,7 @@ function Header({ total, tema, mudarTema }) {
   );
 }
 
+// Botões para escolher o gênero
 function FilterBar({ generoAtivo, mudarGenero }) {
   return (
     <div className="filtros">
@@ -150,6 +158,7 @@ function FilterBar({ generoAtivo, mudarGenero }) {
   );
 }
 
+// Mostra as informações de cada livro
 function BookCard({ livro, emprestimos, emprestar }) {
   const [consultando, setConsultando] = useState(false);
   const [resultado, setResultado] = useState("");
@@ -160,6 +169,7 @@ function BookCard({ livro, emprestimos, emprestar }) {
     (item) => item.id === id
   );
 
+  // Verifica se o livro está disponível
   function consultar() {
     setConsultando(true);
     setResultado("");
@@ -173,6 +183,7 @@ function BookCard({ livro, emprestimos, emprestar }) {
 
       setResultado(mensagem);
       setConsultando(false);
+
       eventBus.emit(`Consulta de ${title}: ${mensagem}`);
     });
   }
@@ -214,15 +225,20 @@ function BookCard({ livro, emprestimos, emprestar }) {
           disabled={consultando}
           onClick={consultar}
         >
-          {consultando ? "Consultando..." : "Consultar disponibilidade"}
+          {consultando
+            ? "Consultando..."
+            : "Consultar disponibilidade"}
         </button>
 
-        {resultado && <p className="resultado">{resultado}</p>}
+        {resultado && (
+          <p className="resultado">{resultado}</p>
+        )}
       </div>
     </div>
   );
 }
 
+// Mostra os livros que foram emprestados
 function LoanPanel({ emprestimos, devolver }) {
   return (
     <section className="painel">
@@ -234,6 +250,7 @@ function LoanPanel({ emprestimos, devolver }) {
         emprestimos.map((livro) => (
           <div className="item" key={livro.id}>
             <span>{livro.title}</span>
+
             <button onClick={() => devolver(livro.id)}>
               Devolver
             </button>
@@ -244,6 +261,7 @@ function LoanPanel({ emprestimos, devolver }) {
   );
 }
 
+// Formulário para fazer uma reserva
 function ReservationForm() {
   const [email, setEmail] = useState("");
   const [erro, setErro] = useState("");
@@ -275,6 +293,7 @@ function ReservationForm() {
   return (
     <section className="painel reserva">
       <h2>♡ Reservar um livro</h2>
+
       <p>Coloque seu e-mail para fazer uma reserva.</p>
 
       <form onSubmit={enviar}>
@@ -298,14 +317,15 @@ function ReservationForm() {
   );
 }
 
+// Mostra as últimas atividades realizadas
 function ActivityPanel() {
   const [atividades, setAtividades] = useState([]);
 
   useEffect(() => {
     const cancelar = eventBus.subscribe((mensagem) => {
-      setAtividades((anteriores) =>
-        [mensagem, ...anteriores].slice(0, 5)
-      );
+      setAtividades((anteriores) => {
+        return [mensagem, ...anteriores].slice(0, 5);
+      });
     });
 
     return cancelar;
@@ -328,26 +348,32 @@ function ActivityPanel() {
   );
 }
 
+// Rodapé do site
 function Footer() {
   return (
     <footer>
       <h3>♡ Cantinho dos Livros</h3>
+
       <p>Funcionamento: segunda a sexta, das 8h às 18h.</p>
+
       <p>Feito com carinho para quem ama fantasia.</p>
     </footer>
   );
 }
 
+// Componente principal
 export default function App() {
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
   const [emprestimos, setEmprestimos] = useState([]);
   const [tema, setTema] = useState("claro");
 
+  // Mostra os livros de acordo com o filtro escolhido
   const livrosFiltrados =
     generoAtivo === "Todos"
       ? livros
       : livros.filter((livro) => livro.genre === generoAtivo);
 
+  // Adiciona um livro aos empréstimos
   function emprestar(livro) {
     if (!livro.available) return;
 
@@ -364,6 +390,7 @@ export default function App() {
     }
   }
 
+  // Retira o livro da lista de empréstimos
   function devolver(id) {
     const livro = emprestimos.find((item) => item.id === id);
 
@@ -376,11 +403,14 @@ export default function App() {
     }
   }
 
+  // Troca o gênero selecionado
   function mudarGenero(genero) {
     setGeneroAtivo(genero);
+
     eventBus.emit(`Filtro selecionado: ${genero}`);
   }
 
+  // Alterna entre o tema claro e escuro
   function mudarTema() {
     setTema((anterior) =>
       anterior === "claro" ? "escuro" : "claro"
@@ -389,6 +419,7 @@ export default function App() {
 
   return (
     <div className={`app ${tema === "escuro" ? "escuro" : ""}`}>
+
       <Header
         total={emprestimos.length}
         tema={tema}
@@ -396,14 +427,18 @@ export default function App() {
       />
 
       <main className="container">
+
         <section className="banner">
           <p>♡ Bem-vindo ao nosso mundo mágico!</p>
+
           <h2>Entre em um mundo de fantasia.</h2>
+
           <p>Escolha seu próximo livro favorito.</p>
         </section>
 
         <section className="catalogo">
           <h2>Nossa coleção ♡</h2>
+
           <p>Livros cheios de magia, aventuras e mistérios.</p>
 
           <FilterBar
@@ -424,18 +459,22 @@ export default function App() {
         </section>
 
         <div className="painel-geral">
+
           <LoanPanel
             emprestimos={emprestimos}
             devolver={devolver}
           />
 
           <ReservationForm />
+
         </div>
 
         <ActivityPanel />
+
       </main>
 
       <Footer />
+
     </div>
   );
 }
