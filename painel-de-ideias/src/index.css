@@ -1,13 +1,13 @@
 @import "./App.css";
 
-/* Configurações iniciais da página */
+/* Primeiro, deixei tudo sem as margens padrões */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Aparência do fundo e fonte */
+/* Fundo e fonte que escolhi para o site */
 body {
   font-family: Arial, sans-serif;
   background-image: url("https://i.pinimg.com/736x/13/54/18/135418265db182558f43b1ad04f45075.jpg");
@@ -17,14 +17,14 @@ body {
   background-attachment: fixed;
 }
 
-/* Área principal do site */
+/* Parte principal da biblioteca */
 .app {
   min-height: 100vh;
   background: transparent;
   color: #805b70;
 }
 
-/* Estilo padrão dos botões */
+/* Deixei os botões mais arredondados */
 button {
   cursor: pointer;
   border: none;
@@ -32,7 +32,7 @@ button {
   border-radius: 10px;
 }
 
-/* Cabeçalho do site */
+/* Cabeçalho com uma imagem clarinha no fundo */
 .header {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
@@ -49,7 +49,7 @@ button {
   gap: 10px;
 }
 
-/* Nome e descrição da biblioteca */
+/* Cor do nome da biblioteca */
 .logo h1 {
   color: #e58bab;
 }
@@ -60,7 +60,7 @@ button {
   margin-top: 5px;
 }
 
-/* Botões e informações do lado direito */
+/* Parte dos botões que ficam no canto do cabeçalho */
 .header-direita {
   display: flex;
   align-items: center;
@@ -77,14 +77,14 @@ button {
   background-color: #f5e4ff;
 }
 
-/* Conteúdo que fica no centro da página */
+/* Deixei o conteúdo principal centralizado */
 .container {
   max-width: 1100px;
   margin: auto;
   padding: 25px;
 }
 
-/* Mensagem de boas-vindas */
+/* Banner de apresentação da biblioteca */
 .banner {
   background-color: #f9dce9;
   padding: 35px;
@@ -96,7 +96,7 @@ button {
   margin: 12px 0;
 }
 
-/* Parte onde os livros são apresentados */
+/* Espaço onde ficam os livros */
 .catalogo {
   margin-top: 30px;
 }
@@ -107,7 +107,7 @@ button {
   margin-bottom: 15px;
 }
 
-/* Filtros para escolher os livros */
+/* Botões para escolher o gênero dos livros */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -121,21 +121,21 @@ button {
   border: 1px solid #f5cddd;
 }
 
-/* Efeito ao passar o mouse nos filtros */
+/* Muda a cor do filtro quando ele está selecionado */
 .filtros button:hover,
 .filtros .ativo {
   background-color: #e99bb9;
   color: white;
 }
 
-/* Organização dos livros na tela */
+/* Organização dos cartões dos livros */
 .livros {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
 }
 
-/* Cartão de cada livro */
+/* Aparência de cada livro */
 .card {
   background-color: white;
   border-radius: 15px;
@@ -144,12 +144,12 @@ button {
   transition: 0.3s;
 }
 
-/* Pequeno movimento quando o mouse passa pelo cartão */
+/* O cartão sobe um pouquinho quando passo o mouse */
 .card:hover {
   transform: translateY(-3px);
 }
 
-/* Espaço reservado para a capa */
+/* Fundo atrás das capas */
 .capa {
   background-color: #fce5ee;
   height: 220px;
@@ -159,6 +159,7 @@ button {
   padding: 10px;
 }
 
+/* Ajustei as imagens para não ficarem deformadas */
 .capa img {
   height: 100%;
   max-width: 100%;
@@ -166,11 +167,12 @@ button {
   border-radius: 5px;
 }
 
-/* Informações de cada livro */
+/* Espaço das informações de cada livro */
 .card-info {
   padding: 15px;
 }
 
+/* Etiqueta com o gênero do livro */
 .etiqueta {
   color: #c87899;
   background-color: #ffe6ef;
@@ -189,7 +191,7 @@ button {
   margin-bottom: 10px;
 }
 
-/* Botões para empréstimo e consulta */
+/* Botões para emprestar ou consultar um livro */
 .emprestar,
 .consultar {
   width: 100%;
@@ -206,13 +208,13 @@ button {
   color: #9572ad;
 }
 
-/* Mensagem exibida depois de uma ação */
+/* Mensagem que aparece depois de alguma ação */
 .resultado {
   margin-top: 10px;
   font-size: 13px;
 }
 
-/* Efeitos e acessibilidade dos botões */
+/* Pequenos efeitos nos botões */
 button:hover:not(:disabled) {
   opacity: 0.8;
 }
@@ -223,12 +225,13 @@ input:focus {
   outline-offset: 2px;
 }
 
+/* Botões que não podem ser clicados */
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Painéis com informações da biblioteca */
+/* Painéis com outras informações da biblioteca */
 .painel-geral {
   display: grid;
   grid-template-columns: 1fr;
@@ -242,7 +245,7 @@ button:disabled {
   border-radius: 15px;
 }
 
-/* Cada informação dentro dos painéis */
+/* Organização das informações dentro dos painéis */
 .item {
   display: flex;
   justify-content: space-between;
@@ -257,7 +260,7 @@ button:disabled {
   color: #c87899;
 }
 
-/* Área usada para fazer reservas */
+/* Parte onde o usuário pode reservar um livro */
 .reserva {
   background-color: #f8edff;
 }
@@ -280,7 +283,7 @@ button:disabled {
   margin-top: 10px;
 }
 
-/* Mensagens de erro ou confirmação */
+/* Cores das mensagens que aparecem na reserva */
 .erro {
   color: red;
   margin-top: 8px;
@@ -291,7 +294,7 @@ button:disabled {
   margin-top: 8px;
 }
 
-/* Histórico das atividades recentes */
+/* Histórico do que aconteceu recentemente */
 .atividades {
   margin-top: 25px;
 }
@@ -303,7 +306,7 @@ button:disabled {
   border-bottom: 1px solid #ffe6ef;
 }
 
-/* Parte final da página */
+/* Rodapé com as informações finais */
 footer {
   background-color: white;
   padding: 25px;
@@ -319,7 +322,7 @@ footer h3 {
   color: #d47fa2;
 }
 
-/* Quando o usuário ativa o modo escuro */
+/* Cores que aparecem quando ativo o modo escuro */
 .escuro {
   background-color: rgba(48, 38, 56, 0.85);
   color: white;
@@ -333,7 +336,7 @@ footer h3 {
   color: white;
 }
 
-/* Retira a imagem do cabeçalho no modo escuro */
+/* No modo escuro, retirei a imagem do cabeçalho */
 .escuro .header {
   background-image: none;
 }
@@ -358,6 +361,7 @@ footer h3 {
   color: white;
 }
 
+/* Cores mais claras para os títulos no tema escuro */
 .escuro .catalogo h2,
 .escuro .painel h2,
 .escuro footer h3 {
@@ -377,7 +381,7 @@ footer h3 {
   border-color: #684e64;
 }
 
-/* Ajustes para tablets e telas maiores */
+/* Quando a tela é um pouco maior, aparecem dois livros por linha */
 @media (min-width: 640px) {
   .livros {
     grid-template-columns: repeat(2, 1fr);
@@ -389,7 +393,7 @@ footer h3 {
   }
 }
 
-/* Layout para computadores */
+/* Nos computadores, deixei três livros por linha */
 @media (min-width: 768px) {
   .livros {
     grid-template-columns: repeat(3, 1fr);
@@ -400,7 +404,7 @@ footer h3 {
   }
 }
 
-/* Pequenos ajustes para celulares */
+/* Fiz alguns ajustes para o site ficar melhor no celular */
 @media (max-width: 480px) {
   .header {
     padding: 12px;
@@ -410,6 +414,7 @@ footer h3 {
     font-size: 17px;
   }
 
+  /* Escondi a descrição para não ocupar muito espaço */
   .logo p {
     display: none;
   }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-// Lista com os livros disponíveis na biblioteca
+// Aqui ficam os livros que coloquei na minha biblioteca
 const livros = [
   {
     id: 1,
@@ -96,17 +96,18 @@ const livros = [
   }
 ];
 
-// Opções de gêneros para os filtros
+// Esses são os gêneros que aparecem na hora de filtrar os livros
 const generos = ["Todos", "Fantasia"];
 
-// Sistema que avisa quando alguma coisa acontece na biblioteca
+// Usei esse sistema para avisar quando acontece alguma atividade
 const eventBus = {
   listeners: [],
 
-  // Guarda quem quer receber os avisos
+  // Guarda as funções que vão receber os avisos
   subscribe(callback) {
     this.listeners.push(callback);
 
+    // Quando não precisar mais receber avisos, remove a função
     return () => {
       this.listeners = this.listeners.filter(
         (item) => item !== callback
@@ -114,13 +115,13 @@ const eventBus = {
     };
   },
 
-  // Envia uma mensagem para todos os inscritos
+  // Avisa todas as funções quando acontece alguma coisa
   emit(mensagem) {
     this.listeners.forEach((callback) => callback(mensagem));
   }
 };
 
-// Cabeçalho com o nome da biblioteca e os controles
+// Essa parte mostra o nome da biblioteca e os botões do cabeçalho
 function Header({ total, tema, mudarTema }) {
   return (
     <header className="header">
@@ -133,8 +134,10 @@ function Header({ total, tema, mudarTema }) {
       </div>
 
       <div className="header-direita">
+        {/* Mostra quantos empréstimos foram feitos */}
         <span>Empréstimos ({total})</span>
 
+        {/* Botão para trocar entre o tema claro e escuro */}
         <button onClick={mudarTema}>
           {tema === "claro" ? "🌙" : "☀️"}
         </button>
